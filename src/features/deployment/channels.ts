@@ -1,12 +1,13 @@
 import { buyboxMargin, websiteMargin, type Margin } from '@/features/pricing/rowMetrics';
 import type { HubPricingRow, PricingMarketplaceKey } from '@/types/hubPricing';
 
-export type DeploymentChannelKey = 'amazon' | 'manoMano' | 'leroyMerlin' | 'site';
+export type DeploymentChannelKey = 'amazon' | 'manoMano' | 'leroyMerlin' | 'castorama' | 'site';
 
 export const DEPLOYMENT_CHANNELS: readonly DeploymentChannelKey[] = [
   'amazon',
   'manoMano',
   'leroyMerlin',
+  'castorama',
   'site',
 ];
 
@@ -14,6 +15,7 @@ export const DEPLOYMENT_CHANNEL_LABELS: Record<DeploymentChannelKey, string> = {
   amazon: 'Amazon',
   manoMano: 'ManoMano',
   leroyMerlin: 'Leroy Merlin',
+  castorama: 'Castorama',
   site: 'Site Batipower',
 };
 

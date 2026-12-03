@@ -15,11 +15,12 @@ export function openDeployment(reference: string, prices: DeployedPrices = {}) {
       ...(prices.amazon != null ? { amazon: String(prices.amazon) } : {}),
       ...(prices.manoMano != null ? { manoMano: String(prices.manoMano) } : {}),
       ...(prices.leroyMerlin != null ? { leroyMerlin: String(prices.leroyMerlin) } : {}),
+      ...(prices.castorama != null ? { castorama: String(prices.castorama) } : {}),
     },
   });
 }
 
-/** Prix de mise en ligne portés par `data.deploy` du push (`amazon`, `manomano`, `leroymerlin`). */
+/** Prix de mise en ligne portés par `data.deploy` du push (`amazon`, `manomano`, `leroymerlin`, `castorama`). */
 export function deployedPricesFromPush(deploy: unknown): DeployedPrices {
   if (!deploy || typeof deploy !== 'object') return {};
   const source = deploy as Record<string, { status?: unknown; priceTTC?: unknown } | undefined>;
@@ -33,8 +34,10 @@ export function deployedPricesFromPush(deploy: unknown): DeployedPrices {
   const amazon = read('amazon');
   const manoMano = read('manomano');
   const leroyMerlin = read('leroymerlin');
+  const castorama = read('castorama');
   if (amazon != null) prices.amazon = amazon;
   if (manoMano != null) prices.manoMano = manoMano;
   if (leroyMerlin != null) prices.leroyMerlin = leroyMerlin;
+  if (castorama != null) prices.castorama = castorama;
   return prices;
 }

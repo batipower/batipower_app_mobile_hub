@@ -378,6 +378,10 @@ export const hubProductAnalyzerApi = {
   createLeroyMerlinOffer: (body: { reference: string; priceTTC: number; quantity?: number }) =>
     apiClient.post(`${BASE}/offers/leroymerlin`, body),
 
+  /** Le back répond en 200 même en cas de refus (produit hors catalogue Castorama…) : lire `success`. */
+  createCastoramaOffer: (body: { reference: string; priceTTC: number; quantity?: number }) =>
+    apiClient.post<{ success?: boolean; message?: string }>(`${BASE}/offers/castorama`, body),
+
   previewNegotiation: async (stagingUuids: string[], signal?: AbortSignal) => {
     const cleaned = Array.from(new Set(stagingUuids.filter(Boolean)));
     if (cleaned.length === 0) return [] as PreviewItem[];

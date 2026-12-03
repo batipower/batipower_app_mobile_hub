@@ -331,11 +331,16 @@ export function SupplierCodesEdit({ uuid }: { uuid: string }) {
 
 // ─── Déployer sur les marketplaces (produit lancé) ───────────────────────────
 
-type MpKey = 'amazon' | 'manomano' | 'leroymerlin';
+type MpKey = 'amazon' | 'manomano' | 'leroymerlin' | 'castorama';
 const MP_ROWS: { key: MpKey; label: string; hint: string }[] = [
   { key: 'amazon', label: 'Amazon France', hint: 'Offre FBM au prix TTC saisi (BuyBox par défaut)' },
   { key: 'manomano', label: 'ManoMano', hint: 'Offre France au prix TTC saisi' },
   { key: 'leroymerlin', label: 'Leroy Merlin', hint: 'Offre Mirakl au prix TTC saisi' },
+  {
+    key: 'castorama',
+    label: 'Castorama',
+    hint: 'Offre Mirakl au prix TTC saisi (produit déjà présent au catalogue Castorama)',
+  },
 ];
 
 export function MarketplacesEdit({ uuid }: { uuid: string }) {
@@ -355,10 +360,16 @@ export function MarketplacesEdit({ uuid }: { uuid: string }) {
       amazon: fmt(amazon),
       manomano: fmt(entry('MANOMANO')),
       leroymerlin: fmt(entry('LEROY_MERLIN')),
+      castorama: fmt(entry('CASTORAMA')),
     };
   }, [snap, viability.data]);
 
-  const [enabled, setEnabled] = useState<Record<MpKey, boolean>>({ amazon: true, manomano: false, leroymerlin: false });
+  const [enabled, setEnabled] = useState<Record<MpKey, boolean>>({
+    amazon: true,
+    manomano: false,
+    leroymerlin: false,
+    castorama: false,
+  });
   const [prices, setPrices] = useState<Partial<Record<MpKey, string>>>({});
   const [running, setRunning] = useState(false);
   const [lines, setLines] = useState<{ label: string; ok: boolean; text: string }[]>([]);
@@ -391,7 +402,13 @@ export function MarketplacesEdit({ uuid }: { uuid: string }) {
         const price = priceOf(r.key) ? parseDecimal(priceOf(r.key)) : undefined;
         if (r.key === 'amazon') await hubProductAnalyzerApi.createAmazonOffer({ reference, ...(price ? { priceTTC: price } : {}) });
         else if (r.key === 'manomano') await hubProductAnalyzerApi.createManomanoOffer({ reference, priceTTC: price as number });
-        else await hubProductAnalyzerApi.createLeroyMerlinOffer({ reference, priceTTC: price as number });
+        else if (r.key === 'castorama') {
+          const res = await hubProductAnalyzerApi.createCastoramaOffer({ reference, priceTTC: price as number });
+          if (res?.success === false) {
+            out.push({ label: r.label, ok: false, text: res.message || 'Création refusée' });
+            continue;
+          }
+        } else await hubProductAnalyzerApi.createLeroyMerlinOffer({ reference, priceTTC: price as number });
         out.push({ label: r.label, ok: true, text: price ? `Offre créée à ${formatEuro(price)} TTC` : 'Offre créée' });
       } catch (err) {
         out.push({ label: r.label, ok: false, text: apiErrorMessage(err, 'Erreur') });

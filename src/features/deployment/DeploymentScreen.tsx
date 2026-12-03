@@ -70,6 +70,7 @@ function Deployment() {
     amazon?: string;
     manoMano?: string;
     leroyMerlin?: string;
+    castorama?: string;
   }>();
   const { reference } = params;
   const { data, loading, error, notFound, refetch } = useDeployment(reference);
@@ -79,6 +80,7 @@ function Deployment() {
     amazon: numberParam(params.amazon),
     manoMano: numberParam(params.manoMano),
     leroyMerlin: numberParam(params.leroyMerlin),
+    castorama: numberParam(params.castorama),
   };
 
   return (
@@ -190,9 +192,10 @@ function channelStatus(
       ? { label: 'En ligne', tone: 'green' }
       : { label: 'Hors site', tone: 'amber' };
   }
+  // `info` absent : back antérieur à l'ajout du canal (Castorama) — affiché comme non déployé.
   const info = data.deployment.channels[channel];
-  if (info.sku) return { label: 'En ligne', tone: 'green' };
-  if (info.creationRequested) return { label: 'Création demandée', tone: 'amber' };
+  if (info?.sku) return { label: 'En ligne', tone: 'green' };
+  if (info?.creationRequested) return { label: 'Création demandée', tone: 'amber' };
   return { label: 'Non déployé', tone: 'neutral' };
 }
 

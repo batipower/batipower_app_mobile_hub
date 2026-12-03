@@ -37,6 +37,8 @@ export interface HubDeployment {
       amazon: HubDeploymentChannel;
       manoMano: HubDeploymentChannel;
       leroyMerlin: HubDeploymentChannel;
+      /** Absent tant que le back n'expose pas le canal Castorama. */
+      castorama?: HubDeploymentChannel;
     };
   };
   negotiations: HubDeploymentNegotiation[];

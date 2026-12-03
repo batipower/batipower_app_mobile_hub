@@ -21,6 +21,14 @@ const successHaptic = () =>
 
 export type FicheLaunchMode = 'launch' | 'deploy';
 
+/** Libellés des marketplaces renvoyées par `launch-and-deploy` (clé inconnue : affichée telle quelle). */
+const DEPLOY_MP_LABELS: Record<string, string> = {
+  amazon: 'Amazon',
+  manomano: 'ManoMano',
+  leroymerlin: 'Leroy Merlin',
+  castorama: 'Castorama',
+};
+
 /** Ce que la barre d'actions propose comme action principale. */
 export type FichePrimary =
   | { kind: 'none'; reason: string | null }
@@ -86,10 +94,11 @@ export async function launchSingle(
       const lines: string[] = [];
       let errors = 0;
       for (const [mp, result] of Object.entries(data.deploy ?? {})) {
-        if (result.status === 'success') lines.push(`${mp} : offre créée${result.priceTTC ? ` à ${result.priceTTC} €` : ''}`);
+        const mpLabel = DEPLOY_MP_LABELS[mp] ?? mp;
+        if (result.status === 'success') lines.push(`${mpLabel} : offre créée${result.priceTTC ? ` à ${result.priceTTC} €` : ''}`);
         else if (result.status === 'error') {
           errors += 1;
-          lines.push(`${mp} : ${result.error || 'erreur'}`);
+          lines.push(`${mpLabel} : ${result.error || 'erreur'}`);
         }
       }
       if (data.note) lines.push(data.note);
