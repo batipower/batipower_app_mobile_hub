@@ -35,6 +35,7 @@ export const OPPORTUNITY_STATUS_META: Record<
   LAUNCHED: { label: 'Lancée', tone: 'blue' },
   ARCHIVED: { label: 'Archivée', tone: 'neutral' },
   CANCELLED: { label: 'Annulée', tone: 'neutral' },
+  ANOMALY: { label: 'Anomalie', tone: 'red' },
 };
 
 /** Standby automatique d'un produit de plus de 30 kg (reprise réservée au SUPERADMIN, sur le web). */

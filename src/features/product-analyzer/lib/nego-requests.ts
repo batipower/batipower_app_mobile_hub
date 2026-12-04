@@ -18,6 +18,7 @@ const STATUS_LABEL: Record<string, string> = {
   ARCHIVED: 'archivée',
   REFUSED: 'refusée',
   ABANDONED: 'abandonnée',
+  ANOMALY: 'anomalie (prix à vérifier)',
 };
 
 /** « Négo ouverte », « DEP », « Négo d'origine · gagnée »… */

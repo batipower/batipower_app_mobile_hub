@@ -15,7 +15,9 @@ export type PartnerOpportunityStatus =
   | 'AWAITING_LAUNCH'
   | 'LAUNCHED'
   | 'ARCHIVED'
-  | 'CANCELLED';
+  | 'CANCELLED'
+  /** Anomalie de prix : visible des seuls SUPERADMIN (jamais renvoyée aux comptes PARTNER). */
+  | 'ANOMALY';
 
 /** `STANDARD` : lignes hors DEP (défaut) ; `DEP` : lignes en déstockage du compte. */
 export type PartnerOpportunityScope = 'STANDARD' | 'DEP';
