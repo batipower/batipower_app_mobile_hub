@@ -114,7 +114,7 @@ export function describeExclusions(cat: SelectionCategories): string[] {
   return lines;
 }
 
-const MP_KEYS = ['amazon', 'manomano', 'leroymerlin', 'castorama'] as const;
+const MP_KEYS = ['amazon', 'manomano', 'leroymerlin', 'castorama', 'cdiscount'] as const;
 
 /**
  * « Lancer » ou « Lancer + déployer » en séquence (un appel par produit, pour ne pas saturer

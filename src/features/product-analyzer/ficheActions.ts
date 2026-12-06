@@ -27,6 +27,7 @@ const DEPLOY_MP_LABELS: Record<string, string> = {
   manomano: 'ManoMano',
   leroymerlin: 'Leroy Merlin',
   castorama: 'Castorama',
+  cdiscount: 'Cdiscount',
 };
 
 /** Ce que la barre d'actions propose comme action principale. */
