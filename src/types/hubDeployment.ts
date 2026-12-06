@@ -39,6 +39,8 @@ export interface HubDeployment {
       leroyMerlin: HubDeploymentChannel;
       /** Absent tant que le back n'expose pas le canal Castorama. */
       castorama?: HubDeploymentChannel;
+      /** Absent tant que le back n'expose pas le canal Cdiscount. */
+      cdiscount?: HubDeploymentChannel;
     };
   };
   negotiations: HubDeploymentNegotiation[];

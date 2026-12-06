@@ -16,11 +16,12 @@ export function openDeployment(reference: string, prices: DeployedPrices = {}) {
       ...(prices.manoMano != null ? { manoMano: String(prices.manoMano) } : {}),
       ...(prices.leroyMerlin != null ? { leroyMerlin: String(prices.leroyMerlin) } : {}),
       ...(prices.castorama != null ? { castorama: String(prices.castorama) } : {}),
+      ...(prices.cdiscount != null ? { cdiscount: String(prices.cdiscount) } : {}),
     },
   });
 }
 
-/** Prix de mise en ligne portés par `data.deploy` du push (`amazon`, `manomano`, `leroymerlin`, `castorama`). */
+/** Prix de mise en ligne portés par `data.deploy` du push (`amazon`, `manomano`, `leroymerlin`, `castorama`, `cdiscount`). */
 export function deployedPricesFromPush(deploy: unknown): DeployedPrices {
   if (!deploy || typeof deploy !== 'object') return {};
   const source = deploy as Record<string, { status?: unknown; priceTTC?: unknown } | undefined>;
@@ -35,9 +36,11 @@ export function deployedPricesFromPush(deploy: unknown): DeployedPrices {
   const manoMano = read('manomano');
   const leroyMerlin = read('leroymerlin');
   const castorama = read('castorama');
+  const cdiscount = read('cdiscount');
   if (amazon != null) prices.amazon = amazon;
   if (manoMano != null) prices.manoMano = manoMano;
   if (leroyMerlin != null) prices.leroyMerlin = leroyMerlin;
   if (castorama != null) prices.castorama = castorama;
+  if (cdiscount != null) prices.cdiscount = cdiscount;
   return prices;
 }
