@@ -6,10 +6,12 @@ import { deployedPricesFromPush, openDeployment } from '@/features/deployment/na
 import { openPalletCandidate } from '@/features/palletFlow/navigation';
 import { openOpportunityFromLink } from '@/features/partner/navigation';
 import { openQuoteFromLink } from '@/features/quotes/navigation';
+import { openOps, openOpsIncident } from '@/features/ops/navigation';
 import { openQuotas } from '@/features/quotas/navigation';
 
 import {
   HUB_DEPLOYMENT_TYPE,
+  HUB_INCIDENT_TYPE,
   HUB_OPPORTUNITY_EVENT_TYPE,
   HUB_PALLET_PUSH_TYPES,
   HUB_QUOTA_PUSH_TYPES,
@@ -96,6 +98,13 @@ function openFromNotification(response: Notifications.NotificationResponse, acce
   // Quota d'une API (ASIN Data, Jungle Scout) ou de Gemini épuisé : page Quotas, SUPERADMIN uniquement.
   if (HUB_QUOTA_PUSH_TYPES.includes(type) && access.cockpit) {
     openQuotas();
+    return;
+  }
+
+  // Incident d'exploitation ou demande d'approbation : détail de l'incident, sinon la page Exploitation (SUPERADMIN).
+  if (type === HUB_INCIDENT_TYPE && access.cockpit) {
+    if (typeof data?.incidentId === 'number') openOpsIncident(data.incidentId);
+    else openOps();
     return;
   }
 

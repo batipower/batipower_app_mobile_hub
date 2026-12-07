@@ -5,13 +5,16 @@ import { usePathname, useRootNavigationState } from 'expo-router';
 import { useEffect } from 'react';
 
 import { canAccessHubCockpit, canAccessHubCustomerQuotes } from '@/auth/permissions';
+import { useOpsSessionWarmup } from '@/features/ops/hooks/useOpsSessionWarmup';
 import { DEPLOYMENT_ROOT_KEY } from '@/features/deployment/queryKeys';
 import { PALLET_FLOW_ROOT_KEY } from '@/features/palletFlow/queryKeys';
 import { PARTNER_OPPORTUNITIES_KEY } from '@/features/partner/queryKeys';
+import { OPS_ROOT_KEY } from '@/features/ops/queryKeys';
 import { QUOTES_ROOT_KEY } from '@/features/quotes/queryKeys';
 
 import {
   HUB_DEPLOYMENT_TYPE,
+  HUB_INCIDENT_TYPE,
   HUB_OPPORTUNITY_EVENT_TYPE,
   HUB_PALLET_PUSH_TYPES,
   HUB_QUOTE_EVENT_TYPE,
@@ -47,6 +50,7 @@ export function PushNotificationsController() {
   const landed = !!rootNavigationKey && pathname !== '/';
 
   usePushNotifications(realIsSuperAdmin);
+  useOpsSessionWarmup(realIsSuperAdmin);
   useNotificationNavigation(signedIn && landed, { cockpit: canOpenCockpit, quotes: canOpenQuotes });
 
   // Un push « Devis » reçu app ouverte rafraîchit tout de suite le pipeline, les fiches et le badge
@@ -74,6 +78,16 @@ export function PushNotificationsController() {
       } else if (HUB_PALLET_PUSH_TYPES.includes(type)) {
         void queryClient.invalidateQueries({ queryKey: PALLET_FLOW_ROOT_KEY });
       }
+    });
+    return () => subscription.remove();
+  }, [canOpenCockpit, queryClient]);
+
+  // Un push d'incident reçu app ouverte rafraîchit la page Exploitation (approbations, incidents, état).
+  useEffect(() => {
+    if (!canOpenCockpit) return;
+    const subscription = Notifications.addNotificationReceivedListener((notification) => {
+      const type = (notification.request.content.data as Record<string, unknown> | undefined)?.type;
+      if (type === HUB_INCIDENT_TYPE) void queryClient.invalidateQueries({ queryKey: OPS_ROOT_KEY });
     });
     return () => subscription.remove();
   }, [canOpenCockpit, queryClient]);

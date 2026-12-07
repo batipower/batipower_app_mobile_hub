@@ -20,6 +20,12 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Batipower Pro utilise Face ID pour confirmer les actions d'exploitation des serveurs."
+        }
+      ],
       "expo-image",
       "expo-web-browser",
       "expo-maps",

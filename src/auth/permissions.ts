@@ -317,6 +317,11 @@ export function canViewHubQuotas(role: AppUserRole): boolean {
   return role === 'SUPERADMIN';
 }
 
+/** Exploitation des serveurs (incidents, approbation d'actions, kill switch) : SUPERADMIN. */
+export function canManageHubOps(role: AppUserRole): boolean {
+  return role === 'SUPERADMIN';
+}
+
 /** « Analyses en cours » des postes (suivi, arrêt et relance à distance) : SUPERADMIN. */
 export function canViewHubAnalysesLive(role: AppUserRole): boolean {
   return role === 'SUPERADMIN';

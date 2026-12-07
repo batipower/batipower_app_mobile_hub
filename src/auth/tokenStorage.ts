@@ -1,5 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 
+import { clearOpsSession } from './opsSession';
+
 /**
  * Stockage des jetons dans le Keychain iOS (via expo-secure-store).
  *
@@ -60,7 +62,7 @@ export async function setAccessToken(accessToken: string): Promise<void> {
   cache = { ...current, accessToken };
 }
 
-/** Efface la session, et l'impersonation qui lui est attachée. */
+/** Efface la session, l'impersonation qui lui est attachée et la session d'exploitation. */
 export async function clearTokens(): Promise<void> {
   cache = null;
   loaded = true;
@@ -68,6 +70,7 @@ export async function clearTokens(): Promise<void> {
     SecureStore.deleteItemAsync(ACCESS_KEY, OPTIONS),
     SecureStore.deleteItemAsync(REFRESH_KEY, OPTIONS),
     clearImpersonation(),
+    clearOpsSession(),
   ]);
 }
 

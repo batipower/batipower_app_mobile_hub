@@ -52,3 +52,9 @@ export const HUB_GEMINI_QUOTA_TYPE = 'HUB_GEMINI_QUOTA';
 
 /** Pushs de quota qui ouvrent la page Quotas du HUB. */
 export const HUB_QUOTA_PUSH_TYPES: readonly unknown[] = [HUB_API_QUOTA_TYPE, HUB_GEMINI_QUOTA_TYPE];
+
+/**
+ * `data.type` des pushs d'ops-sentinel (incident critique, demande d'approbation, escalade). Envoyés directement par le
+ * service d'exploitation (pas par le back, qui peut être en panne) : `data.incidentId` et `data.approvalId`.
+ */
+export const HUB_INCIDENT_TYPE = 'HUB_INCIDENT';

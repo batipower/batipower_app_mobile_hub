@@ -74,6 +74,8 @@ export interface RequestOptions {
   signal?: AbortSignal;
   /** Délai maximal de la requête (défaut : 20 s). Réservé aux envois de fichiers et aux appels IA. */
   timeoutMs?: number;
+  /** Autre serveur que le back NestJS (ex. ops-sentinel) ; sans slash final. */
+  baseUrl?: string;
 }
 
 // ─── Événements de session ───────────────────────────────────────────────────
@@ -97,8 +99,8 @@ export function setImpersonationEndedHandler(handler: (() => void) | null) {
 
 // ─── Requête bas niveau ──────────────────────────────────────────────────────
 
-function buildUrl(path: string, query?: RequestOptions['query']): string {
-  const url = `${env.apiBaseUrl}/${path.replace(/^\/+/, '')}`;
+function buildUrl(path: string, query?: RequestOptions['query'], baseUrl: string = env.apiBaseUrl): string {
+  const url = `${baseUrl}/${path.replace(/^\/+/, '')}`;
   if (!query) return url;
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
@@ -126,7 +128,7 @@ async function send(
   options: RequestOptions,
   accessToken: string | null,
 ): Promise<Response> {
-  const { method = 'GET', body, query, headers, signal, timeoutMs = REQUEST_TIMEOUT_MS } = options;
+  const { method = 'GET', body, query, headers, signal, timeoutMs = REQUEST_TIMEOUT_MS, baseUrl } = options;
   const isMultipart = typeof FormData !== 'undefined' && body instanceof FormData;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
@@ -136,7 +138,7 @@ async function send(
   else signal?.addEventListener('abort', abortFromCaller, { once: true });
 
   try {
-    return await fetch(buildUrl(path, query), {
+    return await fetch(buildUrl(path, query, baseUrl), {
       method,
       signal: controller.signal,
       headers: {

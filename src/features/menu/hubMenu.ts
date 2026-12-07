@@ -9,6 +9,7 @@ import {
   Printer,
   ScanSearch,
   Search,
+  ServerCog,
   ShieldAlert,
   Truck,
   Undo2,
@@ -28,6 +29,7 @@ import {
   canAccessHubReturns,
   canAccessHubStudioQueue,
   canViewHubAnalysesLive,
+  canManageHubOps,
   canViewHubQuotas,
 } from '@/auth/permissions';
 import type { AppUserRole } from '@/types/user';
@@ -153,6 +155,14 @@ export const HUB_MENU_ENTRIES: readonly HubMenuEntry[] = [
     icon: Gauge,
     href: '/hub/quotas',
     visible: canViewHubQuotas,
+  },
+  {
+    id: 'exploitation',
+    section: 'Pilotage',
+    label: 'Exploitation',
+    icon: ServerCog,
+    href: '/hub/exploitation',
+    visible: canManageHubOps,
   },
   {
     id: 'profil',
