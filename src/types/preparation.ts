@@ -75,6 +75,13 @@ export interface DriverTourAgency {
   items: DriverTourItem[];
 }
 
+/** Code du jour des commandes passées en agence : 2 lettres + 4 chiffres (ex. `KR4821`). */
+export interface AgencyDayCode {
+  /** Jour Europe/Paris `YYYY-MM-DD`. */
+  dayKey: string;
+  code: string;
+}
+
 export interface DriversTourResult {
   generatedAt: string;
   /** Commandes distinctes en attente livreur. */

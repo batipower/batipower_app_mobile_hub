@@ -7,6 +7,8 @@ import type { DriverTourAgency, DriverTourItem } from '@/types/preparation';
 
 import { openStockNetwork } from '../navigation';
 import { AgencyItemRow, AgencySectionHeader } from './AgencyTour';
+import { useAgencyDayCode } from '../hooks/useAgencyDayCode';
+import { AgencyDayCodeCard } from './AgencyDayCodeCard';
 import { EmptyState, ErrorBanner, ListSkeleton } from './ListState';
 
 type AgencySection = {
@@ -42,6 +44,11 @@ export function AgencyList({
   const styles = useStyles();
   const tabBarInset = useTabBarInset();
   const t = useTheme();
+  const dayCode = useAgencyDayCode();
+  const refreshAll = () => {
+    void dayCode.refetch();
+    onRefresh();
+  };
   const sections: AgencySection[] = agencies.map((agency) => ({ agency, data: agency.items }));
 
   return (
@@ -61,10 +68,16 @@ export function AgencyList({
       contentInsetAdjustmentBehavior="automatic"
       showsVerticalScrollIndicator={false}
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={t.accentText} />
+        <RefreshControl refreshing={refreshing} onRefresh={refreshAll} tintColor={t.accentText} />
       }
       ListHeaderComponent={
         <View style={styles.header}>
+          <AgencyDayCodeCard
+            code={dayCode.code}
+            dayKey={dayCode.dayKey}
+            loading={dayCode.loading}
+            error={dayCode.error}
+          />
           {error ? (
             <ErrorBanner
               error={error}

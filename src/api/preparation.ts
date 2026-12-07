@@ -1,5 +1,6 @@
 import { apiClient } from '@/api/client';
 import type {
+  AgencyDayCode,
   DriversTourResult,
   PreparationOrdersResponse,
   PreparationScope,
@@ -19,6 +20,11 @@ export const preparationApi = {
   /** Articles à récupérer en agence proche, regroupés par agence. */
   getDriversTour() {
     return apiClient.get<DriversTourResult>('/hub-app/orders/preparation/drivers-tour');
+  },
+
+  /** Code du jour à donner en agence pour les commandes passées au comptoir (créé au premier appel du jour). */
+  getAgencyDayCode() {
+    return apiClient.get<AgencyDayCode>('/hub-app/agency-day-codes/today');
   },
 
   /** Rattache la commande à l'entrepôt (QG) avant l'étiquette. */
